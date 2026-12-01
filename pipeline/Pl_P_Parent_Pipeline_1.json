@@ -22,7 +22,10 @@
 						"referenceName": "Pl_C_Child_Pipeline_1",
 						"type": "PipelineReference"
 					},
-					"waitOnCompletion": true
+					"waitOnCompletion": true,
+					"parameters": {
+						"p_top_level_pipeline_run_id": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)"
+					}
 				}
 			},
 			{
@@ -47,10 +50,7 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"glue": {
-							"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
-							"type": "Expression"
-						}
+						"p_top_level_pipeline_run_id": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)"
 					}
 				}
 			},
@@ -150,8 +150,8 @@
 							"type": "Expression"
 						},
 						"businessName": "Hero Pipeline",
-						"glue": {
-							"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+						"p_top_level_pipeline_run_id": {
+							"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 							"type": "Expression"
 						},
 						"triggerName": {

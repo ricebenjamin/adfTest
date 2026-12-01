@@ -22,7 +22,10 @@
 						"referenceName": "Pl_C_Child_Pipeline_1",
 						"type": "PipelineReference"
 					},
-					"waitOnCompletion": true
+					"waitOnCompletion": true,
+					"parameters": {
+						"p_top_level_pipeline_run_id": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)"
+					}
 				}
 			},
 			{
@@ -45,7 +48,10 @@
 						"referenceName": "Pl_C_Child_Pipeline_2",
 						"type": "PipelineReference"
 					},
-					"waitOnCompletion": true
+					"waitOnCompletion": true,
+					"parameters": {
+						"p_top_level_pipeline_run_id": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)"
+					}
 				}
 			},
 			{
