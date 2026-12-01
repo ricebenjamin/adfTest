@@ -1,9 +1,9 @@
 {
-	"name": "initialize_pipe",
+	"name": "Pl_U_Initialize",
 	"properties": {
 		"activities": [
 			{
-				"name": "setPipelineName",
+				"name": "a__set_pipeline_name",
 				"type": "SetVariable",
 				"dependsOn": [],
 				"policy": {
@@ -20,7 +20,7 @@
 				}
 			},
 			{
-				"name": "setBusinessName",
+				"name": "a__set_business_name",
 				"type": "SetVariable",
 				"dependsOn": [],
 				"policy": {
@@ -54,7 +54,7 @@
 				}
 			},
 			{
-				"name": "setTriggerName",
+				"name": "a__set_trigger_name",
 				"type": "SetVariable",
 				"dependsOn": [],
 				"policy": {
@@ -80,7 +80,7 @@
 				"type": "string",
 				"defaultValue": "Not Set"
 			},
-			"glue": {
+			"p_top_level_pipeline_run_id": {
 				"type": "string",
 				"defaultValue": "Not Set"
 			},

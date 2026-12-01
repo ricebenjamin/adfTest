@@ -1,5 +1,5 @@
 {
-	"name": "child_pipeline_3",
+	"name": "Pl_C_Child_Pipeline_3",
 	"properties": {
 		"activities": [
 			{
@@ -324,7 +324,7 @@
 			}
 		],
 		"parameters": {
-			"glue": {
+			"p_top_level_pipeline_run_id": {
 				"type": "string",
 				"defaultValue": "TODO"
 			}

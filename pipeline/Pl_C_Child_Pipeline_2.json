@@ -1,5 +1,5 @@
 {
-	"name": "child_pipeline_2",
+	"name": "Pl_C_Child_Pipeline_2",
 	"properties": {
 		"activities": [
 			{
@@ -88,21 +88,15 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "child_pipeline_3",
+						"referenceName": "Pl_C_Child_Pipeline_3",
 						"type": "PipelineReference"
 					},
-					"waitOnCompletion": true,
-					"parameters": {
-						"glue": {
-							"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
-							"type": "Expression"
-						}
-					}
+					"waitOnCompletion": true
 				}
 			}
 		],
 		"parameters": {
-			"glue": {
+			"p_top_level_pipeline_run_id": {
 				"type": "string",
 				"defaultValue": "TODO"
 			}

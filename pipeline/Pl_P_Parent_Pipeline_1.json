@@ -1,5 +1,5 @@
 {
-	"name": "parent_pipeline",
+	"name": "Pl_P_Parent_Pipeline_1",
 	"properties": {
 		"activities": [
 			{
@@ -19,16 +19,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "child_pipeline_1",
+						"referenceName": "Pl_C_Child_Pipeline_1",
 						"type": "PipelineReference"
 					},
-					"waitOnCompletion": true,
-					"parameters": {
-						"glue": {
-							"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
-							"type": "Expression"
-						}
-					}
+					"waitOnCompletion": true
 				}
 			},
 			{
@@ -48,7 +42,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "child_pipeline_2",
+						"referenceName": "Pl_C_Child_Pipeline_2",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
@@ -146,7 +140,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "initialize_pipe",
+						"referenceName": "Pl_U_Initialize",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true,
@@ -169,7 +163,7 @@
 			}
 		],
 		"parameters": {
-			"glue": {
+			"p_top_level_pipeline_run_id": {
 				"type": "string"
 			}
 		},

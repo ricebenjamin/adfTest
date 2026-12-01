@@ -1,5 +1,5 @@
 {
-	"name": "parent_pipeline_2",
+	"name": "Pl_P_Parent_Pipeline_2",
 	"properties": {
 		"activities": [
 			{
@@ -19,7 +19,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "child_pipeline_1",
+						"referenceName": "Pl_C_Child_Pipeline_1",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true
@@ -42,7 +42,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"pipeline": {
-						"referenceName": "child_pipeline_2",
+						"referenceName": "Pl_C_Child_Pipeline_2",
 						"type": "PipelineReference"
 					},
 					"waitOnCompletion": true
@@ -59,6 +59,11 @@
 				}
 			}
 		],
+		"parameters": {
+			"p_top_level_pipeline_run_id": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }

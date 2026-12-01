@@ -6,13 +6,13 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "parent_pipeline",
+					"referenceName": "Pl_P_Parent_Pipeline_1",
 					"type": "PipelineReference"
 				}
 			},
 			{
 				"pipelineReference": {
-					"referenceName": "parent_pipeline_2",
+					"referenceName": "Pl_P_Parent_Pipeline_2",
 					"type": "PipelineReference"
 				}
 			}
