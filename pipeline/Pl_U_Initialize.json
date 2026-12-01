@@ -48,7 +48,7 @@
 				"typeProperties": {
 					"variableName": "glue",
 					"value": {
-						"value": "@pipeline().parameters.glue",
+						"value": "@pipeline().parameters.p_top_level_pipeline_run_id",
 						"type": "Expression"
 					}
 				}
