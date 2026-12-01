@@ -2060,11 +2060,49 @@
 					{
 						"name": "Fail1",
 						"type": "Fail",
-						"dependsOn": [],
+						"dependsOn": [
+							{
+								"activity": "Initialize ACT",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
 						"userProperties": [],
 						"typeProperties": {
 							"message": "pipeline failed",
 							"errorCode": "911"
+						}
+					},
+					{
+						"name": "Initialize ACT",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "Pl_U_Initialize",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"pipelineName": {
+									"value": "@pipeline().Pipeline",
+									"type": "Expression"
+								},
+								"businessName": "Expected Fail Pipeline",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
+									"type": "Expression"
+								},
+								"triggerName": {
+									"value": "@pipeline().TriggerName",
+									"type": "Expression"
+								}
+							}
 						}
 					}
 				],
@@ -2080,7 +2118,8 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_1')]",
-				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_2')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_2')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_U_Initialize')]"
 			]
 		},
 		{
