@@ -1243,152 +1243,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/SSIS Test')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "Execute SSIS package1",
-						"type": "ExecuteSSISPackage",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"packageLocation": {
-								"packagePath": "riceTest/Integration Services Project1/Willie.dtsx",
-								"type": "SSISDB"
-							},
-							"environmentPath": null,
-							"connectVia": {
-								"referenceName": "r9-trial-ssis-ir",
-								"type": "IntegrationRuntimeReference"
-							},
-							"loggingLevel": "Basic",
-							"projectParameters": {
-								"R9TrialFreeAzureDbDatabaseWindowsNetR9TrialFreeAzureDbR9user1_ConnectionString": {
-									"value": "Data Source=r9-trial-free-azure-db.database.windows.net;User ID=r9user;Initial Catalog=r9TrialFreeAzureDb;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=Krampus;"
-								},
-								"R9TrialFreeAzureDbDatabaseWindowsNetR9TrialFreeAzureDbR9user1_Password": {
-									"value": {
-										"type": "SecureString",
-										"value": "**********"
-									}
-								}
-							},
-							"projectConnectionManagers": {},
-							"packageConnectionManagers": {}
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"annotations": [],
-				"lastPublishTime": "2026-03-24T23:28:53Z"
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/integrationRuntimes/r9-trial-ssis-ir')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/Simple_Entra_Id_Test')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "Persist Metrics",
-						"type": "Script",
-						"dependsOn": [
-							{
-								"activity": "Get Metrics via REST",
-								"dependencyConditions": [
-									"Succeeded"
-								]
-							}
-						],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"linkedServiceName": {
-							"referenceName": "AzurePostgreSqlEntraID",
-							"type": "LinkedServiceReference"
-						},
-						"typeProperties": {
-							"scripts": [
-								{
-									"parameters": [
-										{
-											"name": "dataFromMetrics",
-											"type": "String",
-											"value": {
-												"value": "@activity('Get Metrics via REST').output.tables[0].name",
-												"type": "Expression"
-											},
-											"direction": "Input"
-										}
-									],
-									"type": "NonQuery",
-									"text": "insert into gaobi_edw.test (col_a) values (@dataFromMetrics);"
-								}
-							],
-							"scriptBlockExecutionTimeout": "02:00:00"
-						}
-					},
-					{
-						"name": "Get Metrics via REST",
-						"type": "WebActivity",
-						"dependsOn": [],
-						"policy": {
-							"timeout": "0.12:00:00",
-							"retry": 0,
-							"retryIntervalInSeconds": 30,
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"method": "POST",
-							"headers": {},
-							"url": "https://api.loganalytics.azure.com/v1/workspaces/10d970c8-ef56-43e5-8fc6-5cb932057b44/query",
-							"body": {
-								"query": "ADFActivityRun"
-							},
-							"authentication": {
-								"resource": "https://api.loganalytics.io",
-								"credential": {
-									"referenceName": "id-adf-dev-eastus-001",
-									"type": "CredentialReference"
-								},
-								"type": "UserAssignedManagedIdentity"
-							}
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"annotations": []
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/AzurePostgreSqlEntraID')]",
-				"[concat(variables('factoryId'), '/credentials/id-adf-dev-eastus-001')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/child_pipeline_1')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_C_Child_Pipeline_1')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1467,7 +1322,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string"
 					}
 				},
@@ -1479,7 +1334,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/child_pipeline_2')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_C_Child_Pipeline_2')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1570,13 +1425,13 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_3",
+								"referenceName": "Pl_C_Child_Pipeline_3",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
 							"parameters": {
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								}
 							}
@@ -1587,7 +1442,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string",
 						"defaultValue": "TODO"
 					}
@@ -1597,11 +1452,11 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/generic_source')]",
 				"[concat(variables('factoryId'), '/datasets/generic_target')]",
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_3')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_3')]"
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/child_pipeline_3')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_C_Child_Pipeline_3')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1931,7 +1786,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string",
 						"defaultValue": "TODO"
 					}
@@ -1944,144 +1799,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/do nothing')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "Wait1",
-						"type": "Wait",
-						"dependsOn": [],
-						"userProperties": [],
-						"typeProperties": {
-							"waitTimeInSeconds": 1
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"annotations": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/initialize_pipe')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "setPipelineName",
-						"type": "SetVariable",
-						"dependsOn": [],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "pipelineName",
-							"value": {
-								"value": "@pipeline().parameters.pipelineName",
-								"type": "Expression"
-							}
-						}
-					},
-					{
-						"name": "setBusinessName",
-						"type": "SetVariable",
-						"dependsOn": [],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "businessName",
-							"value": {
-								"value": "@pipeline().parameters.businessName",
-								"type": "Expression"
-							}
-						}
-					},
-					{
-						"name": "setGlue",
-						"type": "SetVariable",
-						"dependsOn": [],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "glue",
-							"value": {
-								"value": "@pipeline().parameters.glue",
-								"type": "Expression"
-							}
-						}
-					},
-					{
-						"name": "setTriggerName",
-						"type": "SetVariable",
-						"dependsOn": [],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "triggerName",
-							"value": {
-								"value": "@pipeline().parameters.triggerName",
-								"type": "Expression"
-							}
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"parameters": {
-					"pipelineName": {
-						"type": "string",
-						"defaultValue": "Not Set"
-					},
-					"businessName": {
-						"type": "string",
-						"defaultValue": "Not Set"
-					},
-					"glue": {
-						"type": "string",
-						"defaultValue": "Not Set"
-					},
-					"triggerName": {
-						"type": "string",
-						"defaultValue": "Not Set"
-					}
-				},
-				"variables": {
-					"pipelineName": {
-						"type": "String"
-					},
-					"businessName": {
-						"type": "String"
-					},
-					"glue": {
-						"type": "String"
-					},
-					"triggerName": {
-						"type": "String"
-					}
-				},
-				"annotations": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/parent_pipeline')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_P_Parent_Pipeline_1')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -2103,13 +1821,13 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_1",
+								"referenceName": "Pl_C_Child_Pipeline_1",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
 							"parameters": {
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								}
 							}
@@ -2132,13 +1850,13 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_2",
+								"referenceName": "Pl_C_Child_Pipeline_2",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
 							"parameters": {
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								}
 							}
@@ -2230,7 +1948,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "initialize_pipe",
+								"referenceName": "Pl_U_Initialize",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
@@ -2240,8 +1958,8 @@
 									"type": "Expression"
 								},
 								"businessName": "Hero Pipeline",
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								},
 								"triggerName": {
@@ -2256,7 +1974,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string"
 					}
 				},
@@ -2268,15 +1986,15 @@
 				"annotations": []
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_1')]",
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_2')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_1')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_2')]",
 				"[concat(variables('factoryId'), '/datasets/generic_source')]",
 				"[concat(variables('factoryId'), '/datasets/generic_target')]",
-				"[concat(variables('factoryId'), '/pipelines/initialize_pipe')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_U_Initialize')]"
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/parent_pipeline_2')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_P_Parent_Pipeline_2')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -2298,11 +2016,16 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_1",
+								"referenceName": "Pl_C_Child_Pipeline_1",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
-							"parameters": {}
+							"parameters": {
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
+									"type": "Expression"
+								}
+							}
 						}
 					},
 					{
@@ -2322,11 +2045,16 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_2",
+								"referenceName": "Pl_C_Child_Pipeline_2",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
-							"parameters": {}
+							"parameters": {
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
+									"type": "Expression"
+								}
+							}
 						}
 					},
 					{
@@ -2343,12 +2071,299 @@
 				"policy": {
 					"elapsedTimeMetric": {}
 				},
+				"parameters": {
+					"p_top_level_pipeline_run_id": {
+						"type": "string"
+					}
+				},
 				"annotations": []
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_1')]",
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_2')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_1')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_2')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/Pl_U_Initialize')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "a__set_pipeline_name",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "pipelineName",
+							"value": {
+								"value": "@pipeline().parameters.pipelineName",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "a__set_business_name",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "businessName",
+							"value": {
+								"value": "@pipeline().parameters.businessName",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "setGlue",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "glue",
+							"value": {
+								"value": "@pipeline().parameters.p_top_level_pipeline_run_id",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "a__set_trigger_name",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "triggerName",
+							"value": {
+								"value": "@pipeline().parameters.triggerName",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"pipelineName": {
+						"type": "string",
+						"defaultValue": "Not Set"
+					},
+					"businessName": {
+						"type": "string",
+						"defaultValue": "Not Set"
+					},
+					"p_top_level_pipeline_run_id": {
+						"type": "string",
+						"defaultValue": "Not Set"
+					},
+					"triggerName": {
+						"type": "string",
+						"defaultValue": "Not Set"
+					}
+				},
+				"variables": {
+					"pipelineName": {
+						"type": "String"
+					},
+					"businessName": {
+						"type": "String"
+					},
+					"glue": {
+						"type": "String"
+					},
+					"triggerName": {
+						"type": "String"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SSIS Test')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Execute SSIS package1",
+						"type": "ExecuteSSISPackage",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"packageLocation": {
+								"packagePath": "riceTest/Integration Services Project1/Willie.dtsx",
+								"type": "SSISDB"
+							},
+							"environmentPath": null,
+							"connectVia": {
+								"referenceName": "r9-trial-ssis-ir",
+								"type": "IntegrationRuntimeReference"
+							},
+							"loggingLevel": "Basic",
+							"projectParameters": {
+								"R9TrialFreeAzureDbDatabaseWindowsNetR9TrialFreeAzureDbR9user1_ConnectionString": {
+									"value": "Data Source=r9-trial-free-azure-db.database.windows.net;User ID=r9user;Initial Catalog=r9TrialFreeAzureDb;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=Krampus;"
+								},
+								"R9TrialFreeAzureDbDatabaseWindowsNetR9TrialFreeAzureDbR9user1_Password": {
+									"value": {
+										"type": "SecureString",
+										"value": "**********"
+									}
+								}
+							},
+							"projectConnectionManagers": {},
+							"packageConnectionManagers": {}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": [],
+				"lastPublishTime": "2026-03-24T23:28:53Z"
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/r9-trial-ssis-ir')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/Simple_Entra_Id_Test')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Persist Metrics",
+						"type": "Script",
+						"dependsOn": [
+							{
+								"activity": "Get Metrics via REST",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"linkedServiceName": {
+							"referenceName": "AzurePostgreSqlEntraID",
+							"type": "LinkedServiceReference"
+						},
+						"typeProperties": {
+							"scripts": [
+								{
+									"parameters": [
+										{
+											"name": "dataFromMetrics",
+											"type": "String",
+											"value": {
+												"value": "@activity('Get Metrics via REST').output.tables[0].name",
+												"type": "Expression"
+											},
+											"direction": "Input"
+										}
+									],
+									"type": "NonQuery",
+									"text": "insert into gaobi_edw.test (col_a) values (@dataFromMetrics);"
+								}
+							],
+							"scriptBlockExecutionTimeout": "02:00:00"
+						}
+					},
+					{
+						"name": "Get Metrics via REST",
+						"type": "WebActivity",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {},
+							"url": "https://api.loganalytics.azure.com/v1/workspaces/10d970c8-ef56-43e5-8fc6-5cb932057b44/query",
+							"body": {
+								"query": "ADFActivityRun"
+							},
+							"authentication": {
+								"resource": "https://api.loganalytics.io",
+								"credential": {
+									"referenceName": "id-adf-dev-eastus-001",
+									"type": "CredentialReference"
+								},
+								"type": "UserAssignedManagedIdentity"
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzurePostgreSqlEntraID')]",
+				"[concat(variables('factoryId'), '/credentials/id-adf-dev-eastus-001')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/do nothing')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Wait1",
+						"type": "Wait",
+						"dependsOn": [],
+						"userProperties": [],
+						"typeProperties": {
+							"waitTimeInSeconds": 1
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": []
+			},
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/pipeline1')]",
@@ -3905,14 +3920,14 @@
 				"pipelines": [
 					{
 						"pipelineReference": {
-							"referenceName": "parent_pipeline",
+							"referenceName": "Pl_P_Parent_Pipeline_1",
 							"type": "PipelineReference"
 						},
 						"parameters": {}
 					},
 					{
 						"pipelineReference": {
-							"referenceName": "parent_pipeline_2",
+							"referenceName": "Pl_P_Parent_Pipeline_2",
 							"type": "PipelineReference"
 						},
 						"parameters": {}
@@ -3929,8 +3944,8 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/parent_pipeline')]",
-				"[concat(variables('factoryId'), '/pipelines/parent_pipeline_2')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_P_Parent_Pipeline_1')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_P_Parent_Pipeline_2')]"
 			]
 		},
 		{

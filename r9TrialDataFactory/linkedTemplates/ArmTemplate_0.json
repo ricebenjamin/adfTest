@@ -140,36 +140,13 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/do nothing')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_U_Initialize')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"activities": [
 					{
-						"name": "Wait1",
-						"type": "Wait",
-						"dependsOn": [],
-						"userProperties": [],
-						"typeProperties": {
-							"waitTimeInSeconds": 1
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"annotations": []
-			},
-			"dependsOn": []
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/initialize_pipe')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "setPipelineName",
+						"name": "a__set_pipeline_name",
 						"type": "SetVariable",
 						"dependsOn": [],
 						"policy": {
@@ -186,7 +163,7 @@
 						}
 					},
 					{
-						"name": "setBusinessName",
+						"name": "a__set_business_name",
 						"type": "SetVariable",
 						"dependsOn": [],
 						"policy": {
@@ -214,13 +191,13 @@
 						"typeProperties": {
 							"variableName": "glue",
 							"value": {
-								"value": "@pipeline().parameters.glue",
+								"value": "@pipeline().parameters.p_top_level_pipeline_run_id",
 								"type": "Expression"
 							}
 						}
 					},
 					{
-						"name": "setTriggerName",
+						"name": "a__set_trigger_name",
 						"type": "SetVariable",
 						"dependsOn": [],
 						"policy": {
@@ -249,7 +226,7 @@
 						"type": "string",
 						"defaultValue": "Not Set"
 					},
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string",
 						"defaultValue": "Not Set"
 					},
@@ -271,6 +248,29 @@
 					"triggerName": {
 						"type": "String"
 					}
+				},
+				"annotations": []
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/do nothing')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Wait1",
+						"type": "Wait",
+						"dependsOn": [],
+						"userProperties": [],
+						"typeProperties": {
+							"waitTimeInSeconds": 1
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
 				},
 				"annotations": []
 			},

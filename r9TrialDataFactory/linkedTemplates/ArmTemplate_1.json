@@ -1216,7 +1216,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/child_pipeline_1')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_C_Child_Pipeline_1')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1295,7 +1295,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string"
 					}
 				},
@@ -1307,7 +1307,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/child_pipeline_3')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_C_Child_Pipeline_3')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1637,7 +1637,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string",
 						"defaultValue": "TODO"
 					}
@@ -1885,7 +1885,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/child_pipeline_2')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_C_Child_Pipeline_2')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1976,13 +1976,13 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_3",
+								"referenceName": "Pl_C_Child_Pipeline_3",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
 							"parameters": {
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								}
 							}
@@ -1993,7 +1993,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string",
 						"defaultValue": "TODO"
 					}
@@ -2003,11 +2003,11 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/generic_source')]",
 				"[concat(variables('factoryId'), '/datasets/generic_target')]",
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_3')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_3')]"
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/parent_pipeline')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_P_Parent_Pipeline_1')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -2029,13 +2029,13 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_1",
+								"referenceName": "Pl_C_Child_Pipeline_1",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
 							"parameters": {
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								}
 							}
@@ -2058,13 +2058,13 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_2",
+								"referenceName": "Pl_C_Child_Pipeline_2",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
 							"parameters": {
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								}
 							}
@@ -2156,7 +2156,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "initialize_pipe",
+								"referenceName": "Pl_U_Initialize",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
@@ -2166,8 +2166,8 @@
 									"type": "Expression"
 								},
 								"businessName": "Hero Pipeline",
-								"glue": {
-									"value": "@coalesce(pipeline().parameters.glue, pipeline().RunId)",
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
 									"type": "Expression"
 								},
 								"triggerName": {
@@ -2182,7 +2182,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"glue": {
+					"p_top_level_pipeline_run_id": {
 						"type": "string"
 					}
 				},
@@ -2194,14 +2194,14 @@
 				"annotations": []
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_1')]",
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_2')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_1')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_2')]",
 				"[concat(variables('factoryId'), '/datasets/generic_source')]",
 				"[concat(variables('factoryId'), '/datasets/generic_target')]"
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/parent_pipeline_2')]",
+			"name": "[concat(parameters('factoryName'), '/Pl_P_Parent_Pipeline_2')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -2223,11 +2223,16 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_1",
+								"referenceName": "Pl_C_Child_Pipeline_1",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
-							"parameters": {}
+							"parameters": {
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
+									"type": "Expression"
+								}
+							}
 						}
 					},
 					{
@@ -2247,11 +2252,16 @@
 						"userProperties": [],
 						"typeProperties": {
 							"pipeline": {
-								"referenceName": "child_pipeline_2",
+								"referenceName": "Pl_C_Child_Pipeline_2",
 								"type": "PipelineReference"
 							},
 							"waitOnCompletion": true,
-							"parameters": {}
+							"parameters": {
+								"p_top_level_pipeline_run_id": {
+									"value": "@coalesce(pipeline().parameters.p_top_level_pipeline_run_id, pipeline().RunId)",
+									"type": "Expression"
+								}
+							}
 						}
 					},
 					{
@@ -2268,11 +2278,16 @@
 				"policy": {
 					"elapsedTimeMetric": {}
 				},
+				"parameters": {
+					"p_top_level_pipeline_run_id": {
+						"type": "string"
+					}
+				},
 				"annotations": []
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_1')]",
-				"[concat(variables('factoryId'), '/pipelines/child_pipeline_2')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_1')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_C_Child_Pipeline_2')]"
 			]
 		},
 		{
@@ -2285,14 +2300,14 @@
 				"pipelines": [
 					{
 						"pipelineReference": {
-							"referenceName": "parent_pipeline",
+							"referenceName": "Pl_P_Parent_Pipeline_1",
 							"type": "PipelineReference"
 						},
 						"parameters": {}
 					},
 					{
 						"pipelineReference": {
-							"referenceName": "parent_pipeline_2",
+							"referenceName": "Pl_P_Parent_Pipeline_2",
 							"type": "PipelineReference"
 						},
 						"parameters": {}
@@ -2309,8 +2324,8 @@
 				}
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/pipelines/parent_pipeline')]",
-				"[concat(variables('factoryId'), '/pipelines/parent_pipeline_2')]"
+				"[concat(variables('factoryId'), '/pipelines/Pl_P_Parent_Pipeline_1')]",
+				"[concat(variables('factoryId'), '/pipelines/Pl_P_Parent_Pipeline_2')]"
 			]
 		}
 	]
